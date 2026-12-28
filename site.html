@@ -46,11 +46,13 @@ button{font:inherit;color:inherit;cursor:pointer}
 .icons{display:flex;gap:4px;font-size:27px}
 .icons a{width:46px;height:46px;display:grid;place-items:center;text-decoration:none;border-radius:4px;transition:transform .15s}
 .icons a:hover{transform:translateY(-2px)}
-.burger{display:none;margin-left:auto;width:52px;height:52px;border:0;background:none;font-size:32px}
+.icons img{width:1.2em;height:1.2em;border-radius:23%;box-shadow:0 0 0 1px rgba(0,0,0,.16)}
+.solo{display:none;margin-left:auto;width:48px;height:48px;place-items:center}.solo img{width:32px;height:32px;border-radius:23%;box-shadow:0 0 0 1px rgba(0,0,0,.16)}
+.burger{display:none;margin-left:6px;width:52px;height:52px;border:0;background:none;font-size:32px}
 .sheetnav{display:none}
 @media(max-width:860px){
 .bar{height:76px;padding:0 12px}.logo{flex-basis:76px}.logo img,.small .logo img{width:72px;top:4px}
-.small .bar{height:76px}.bar .links,.bar .icons{display:none}.burger{display:block}
+.small .bar{height:76px}.bar .links,.bar .icons{display:none}.solo{display:grid}.burger{display:block}
 .sheetnav{position:absolute;left:0;right:0;top:100%;height:calc(100vh - 76px);height:calc(100dvh - 76px);background:var(--head);padding:18px 24px;flex-direction:column;gap:2px}
 .open .sheetnav{display:flex}
 .sheetnav .links{flex-direction:column;gap:0;margin:0;font-size:44px}
@@ -65,6 +67,7 @@ button{font:inherit;color:inherit;cursor:pointer}
 <a class="logo" href="#home" aria-label="Private First Class Fitness, back to top"><img src="img/logo.png" alt="Private First Class Fitness logo"></a>
 <nav class="links" aria-label="Main"><a href="#about">About</a><a href="#membership">Membership</a><a href="#gallery">Gallery</a><a href="#contact">Contact</a></nav>
 <div class="icons" data-icons></div>
+<a class="solo" href="#app" data-app aria-label="Glofox app"><img src="img/glofox.png" alt=""></a>
 <button class="burger" aria-label="Menu" aria-expanded="false"><i class="fa-solid fa-bars" aria-hidden="true"></i></button>
 </div>
 <div class="sheetnav">
@@ -144,7 +147,7 @@ main{display:flex;flex-direction:column}
 <div class="cards"></div>
 <div class="pick"><fieldset aria-label="Pick a membership"></fieldset>
 <div class="go"><a class="btn" data-signup></a></div></div>
-<p class="also">Private bathrooms and showers included. You can also sign up in the Glofox app: <a href="https://apps.apple.com/us/app/glofox/id916224471">iPhone</a> or <a href="https://play.google.com/store/apps/details?id=ie.zappy.fennec.oneapp_glofox">Android</a>.</p>
+<p class="also" id="app">Private bathrooms and showers included. You can also sign up in the Glofox app: <a href="https://apps.apple.com/us/app/glofox/id916224471">iPhone</a> or <a href="https://play.google.com/store/apps/details?id=ie.zappy.fennec.oneapp_glofox">Android</a>.</p>
 </section>
 
 <style>
@@ -279,7 +282,9 @@ const shots=[
 const calm=matchMedia('(prefers-reduced-motion:reduce)');
 
 /* shared pieces */
-$$('[data-icons]').forEach(e=>e.innerHTML='<a href="https://www.facebook.com/p/Private-First-Class-Fitness-61558977654102/" aria-label="Facebook"><i class="fa-brands fa-facebook" aria-hidden="true"></i></a><a href="https://www.instagram.com/privatefirstclassfitness/" aria-label="Instagram"><i class="fa-brands fa-instagram" aria-hidden="true"></i></a><a href="#membership" data-app aria-label="Glofox app"><i class="fa-solid fa-mobile-screen-button" aria-hidden="true"></i></a>');
+$$('[data-icons]').forEach(e=>e.innerHTML='<a href="https://www.facebook.com/p/Private-First-Class-Fitness-61558977654102/" aria-label="Facebook"><i class="fa-brands fa-facebook" aria-hidden="true"></i></a><a href="https://www.instagram.com/privatefirstclassfitness/" aria-label="Instagram"><i class="fa-brands fa-instagram" aria-hidden="true"></i></a><a href="#app" data-app aria-label="Glofox app" title="Glofox app"><img src="img/glofox.png" alt=""></a>');
+/* the Glofox icon opens the right app store on a phone, and the store links on a computer */
+$$('[data-app]').forEach(a=>{const u=navigator.userAgent;if(/iPhone|iPad|iPod/.test(u))a.href='https://apps.apple.com/us/app/glofox/id916224471';else if(/Android/.test(u))a.href='https://play.google.com/store/apps/details?id=ie.zappy.fennec.oneapp_glofox'});
 $$('[data-signup]').forEach(a=>a.href=SIGNUP);
 $('.cards').innerHTML=plans.map(p=>`<a class="card" href="${SIGNUP}"><img src="img/fist.svg" alt=""><h3>${p[0]}</h3><b>${p[1]}</b><small>${p[2]}</small><span>Sign up</span></a>`).join('');
 $('.pick fieldset').innerHTML=plans.map((p,i)=>`<label><input type="radio" name="plan" value="${i}" ${i==2?'checked':''}><strong>${p[0]}</strong><em>${p[1]}</em><small>${p[2]}</small></label>`).join('');

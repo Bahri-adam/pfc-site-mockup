@@ -1,0 +1,335 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Private First Class Fitness | Traverse City Gym</title>
+<link rel="icon" href="img/logo.png">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fira+Sans:wght@500&family=Fira+Sans+Condensed:wght@400;500;600&display=swap">
+<style>
+@font-face{font-family:Captain;src:url(img/american-captain.woff2) format("woff2");font-display:swap}
+/* Colors. "red" is what the site uses today. */
+:root{--page:#fff;--ink:#333;--soft:#5a5a5a;--head:#fff;--headink:#333;--card:#d72229;--btn:#d72229;--line:#dcdcdc;--field:#fff;--camo:#fff;--foot:#000}
+[data-color=black]{--page:#151515;--ink:#f3f3f3;--soft:#bdbdbd;--head:#0c0c0c;--headink:#f3f3f3;--line:#3a3a3a;--field:#1f1f1f;--camo:#3a3a3a;--foot:#000}
+[data-color=navy]{--ink:#1a2233;--soft:#525c70;--head:#151d2c;--headink:#fff;--card:#1b2538;--line:#d5dae3;--camo:#a9b4c8;--foot:#151d2c}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:84px}
+body{margin:0;color:var(--ink);font:400 19px/1.5 "Fira Sans Condensed","Arial Narrow",sans-serif;background:var(--camo)}
+body::before{content:"";position:fixed;inset:0;z-index:-1;background:var(--camo) url(img/camo.jpg) center/cover;background-blend-mode:multiply}
+h1,h2,h3{font-family:Captain,Impact,sans-serif;font-weight:400;line-height:1;letter-spacing:.5px;text-transform:uppercase;margin:0}
+h2{font-size:clamp(46px,5vw,65px)}
+p{margin:0}
+a{color:inherit}
+img{display:block;max-width:100%}
+button{font:inherit;color:inherit;cursor:pointer}
+:focus-visible{outline:3px solid #2f7de1;outline-offset:3px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:52px;padding:0 26px;border:2px solid var(--btn);border-radius:4px;background:var(--btn);color:#fff;font-size:20px;font-weight:500;text-decoration:none;transition:transform .12s,filter .15s}
+.btn:hover{filter:brightness(1.12)}.btn:active{transform:scale(.97)}
+.btn.line{background:none;border-color:currentColor;color:inherit}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+
+<style>
+.top{position:sticky;top:0;z-index:20;background:var(--head);color:var(--headink);box-shadow:0 1px 6px rgba(0,0,0,.28)}
+.bar{max-width:1160px;height:88px;margin:0 auto;padding:0 24px;display:flex;align-items:center;gap:30px;transition:height .25s}
+.logo{flex:0 0 150px;height:100%;position:relative}
+.logo img{position:absolute;top:8px;left:0;width:142px;transition:width .25s,top .25s}
+.small .bar{height:68px}.small .logo img{width:78px;top:5px}
+.links{display:flex;gap:30px;margin:0 auto;font:400 30px/1 Captain,Impact,sans-serif;letter-spacing:.5px;text-transform:uppercase}
+.links a{padding:12px 0 8px;text-decoration:none;border-bottom:3px solid transparent;transition:border-color .2s}
+.links a:hover,.links a.on{border-color:var(--btn)}
+[data-color=navy] .links a.on,[data-color=navy] .links a:hover{border-color:#fff}
+.icons{display:flex;gap:4px;font-size:27px}
+.icons a{width:46px;height:46px;display:grid;place-items:center;text-decoration:none;border-radius:4px;transition:transform .15s}
+.icons a:hover{transform:translateY(-2px)}
+.burger{display:none;margin-left:auto;width:52px;height:52px;border:0;background:none;font-size:32px}
+.sheetnav{display:none}
+@media(max-width:860px){
+.bar{height:76px;padding:0 12px}.logo{flex-basis:76px}.logo img,.small .logo img{width:72px;top:4px}
+.small .bar{height:76px}.bar .links,.bar .icons{display:none}.burger{display:block}
+.sheetnav{position:absolute;left:0;right:0;top:100%;height:calc(100vh - 76px);height:calc(100dvh - 76px);background:var(--head);padding:18px 24px;flex-direction:column;gap:2px}
+.open .sheetnav{display:flex}
+.sheetnav .links{flex-direction:column;gap:0;margin:0;font-size:44px}
+.sheetnav .links a{padding:15px 0 11px;border-bottom:1px solid color-mix(in srgb,currentColor 20%,transparent)}
+.sheetnav .icons{margin:18px 0 0 -8px;font-size:32px;gap:12px}
+.sheetnav .icons a{width:52px;height:52px}
+.sheetnav .btn{margin-top:18px}
+}
+</style>
+<header class="top" id="top">
+<div class="bar">
+<a class="logo" href="#home" aria-label="Private First Class Fitness, back to top"><img src="img/logo.png" alt="Private First Class Fitness logo"></a>
+<nav class="links" aria-label="Main"><a href="#about">About</a><a href="#membership">Membership</a><a href="#gallery">Gallery</a><a href="#contact">Contact</a></nav>
+<div class="icons" data-icons></div>
+<button class="burger" aria-label="Menu" aria-expanded="false"><i class="fa-solid fa-bars" aria-hidden="true"></i></button>
+</div>
+<div class="sheetnav">
+<nav class="links" aria-label="Menu"><a href="#about">About</a><a href="#membership">Membership</a><a href="#gallery">Gallery</a><a href="#contact">Contact</a></nav>
+<div class="icons" data-icons></div>
+<a class="btn" data-signup>Sign up</a>
+</div>
+</header>
+
+<style>
+main{display:flex;flex-direction:column}
+.hero{position:relative;overflow:hidden;background:#222}
+.hero>img{width:100%;height:clamp(270px,42vw,620px);object-fit:cover;object-position:50% 58%;filter:grayscale(var(--gray,1));transform:translateY(var(--shift,0)) scale(1.08)}
+.hero .wide,.hero .play{display:none}
+[data-flow=join] .hero>img{height:clamp(230px,31vw,440px)}
+[data-flow=tour] .hero .plain{display:none}
+[data-flow=tour] .hero .wide{display:block;width:100%;height:clamp(300px,50vw,720px);object-fit:cover}
+[data-flow=tour] .hero .play{position:absolute;left:50%;bottom:clamp(18px,4vw,44px);transform:translateX(-50%);display:flex;align-items:center;gap:12px;min-height:56px;padding:0 26px 0 20px;border:0;border-radius:4px;background:#d72229;color:#fff;box-shadow:0 3px 14px rgba(0,0,0,.4);font-size:20px;font-weight:500;text-decoration:none;white-space:nowrap}
+[data-flow=tour] .hero .play:hover{filter:brightness(1.12)}
+.play i{font-size:24px}
+.sec{width:100%;max-width:1160px;margin:0 auto;padding:clamp(48px,6vw,76px) clamp(16px,5vw,80px);background:var(--page);text-align:center}
+.sub{margin-top:10px;font-size:clamp(20px,2vw,23px)}
+.kick{font:400 clamp(27px,2.4vw,30px)/1.1 Captain,Impact,sans-serif;letter-spacing:.5px;text-transform:uppercase}
+</style>
+<main id="home">
+<section class="hero" aria-label="The gym">
+<img class="plain" src="img/hero.jpg" alt="The gym floor at Private First Class Fitness">
+<video class="wide" src="img/hero-loop.mp4" poster="img/loop-poster.jpg" muted loop playsinline preload="none" aria-label="People training at the gym"></video>
+<button class="play"><i class="fa-solid fa-play" aria-hidden="true"></i>Watch the full video</button>
+</section>
+
+<style>
+.cards{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px;margin-top:34px}
+.card{display:flex;flex-direction:column;align-items:center;padding:26px 14px 16px;border-radius:5px;background:var(--card);color:#fff;text-decoration:none;transition:transform .18s,box-shadow .18s}
+.card:hover{transform:translateY(-5px);box-shadow:0 10px 22px rgba(0,0,0,.28)}.card:active{transform:translateY(-1px)}
+.card img{width:54px;height:54px}
+.card h3{font-size:clamp(40px,4vw,54px);margin-top:10px}
+.card b{font-weight:500;font-size:27px;line-height:1.2;margin-top:4px}
+.card small{font-size:18px;margin-bottom:18px}
+.card span{margin-top:auto;width:100%;padding:11px;border-radius:4px;background:#fff;color:#1f1f1f;font-weight:500;font-size:20px}
+.pick{display:none}
+.also{margin-top:26px;color:var(--soft)}
+.also a{white-space:nowrap;color:var(--ink)}
+@media(max-width:860px){
+.cards{grid-template-columns:1fr 1fr;gap:12px}
+}
+/* Join first */
+[data-flow=join] .cards{display:none}
+[data-flow=join] .pick{display:block;margin-top:28px}
+[data-flow=join] #membership{position:relative;margin-top:-70px;border-radius:6px 6px 0 0;padding-top:44px}
+.pick fieldset{border:0;margin:0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+.pick label{position:relative;display:flex;flex-direction:column;align-items:center;padding:20px 10px 16px;border:2px solid var(--line);border-radius:5px;cursor:pointer;transition:background .18s,color .18s,border-color .18s}
+.pick label:hover{border-color:var(--card)}
+.pick input{position:absolute;opacity:0;inset:0;width:100%;height:100%;margin:0;cursor:pointer}
+.pick label:has(input:checked){background:var(--card);border-color:var(--card);color:#fff}
+.pick label:has(input:focus-visible){outline:3px solid #2f7de1;outline-offset:3px}
+.pick strong{font:400 clamp(32px,3.4vw,44px)/1 Captain,Impact,sans-serif;letter-spacing:.5px;text-transform:uppercase}
+.pick em{font-style:normal;font-size:24px}
+.pick small{font-size:17px}
+.go{margin-top:22px;display:flex;align-items:center;justify-content:center;gap:12px 24px;flex-wrap:wrap}
+.go .btn{min-width:260px;min-height:60px;font-size:23px}
+.dock{display:none}
+@media(max-width:860px){
+[data-flow=join] #membership{margin-top:-34px;padding-top:34px}
+.pick fieldset{grid-template-columns:1fr;gap:9px}
+.pick label{display:grid;grid-template-columns:1fr auto;align-items:center;text-align:left;padding:14px 18px 11px}
+.pick em{grid-column:2;grid-row:1/3;font-size:28px}
+.go .btn{width:100%}
+[data-flow=join] .dock{position:fixed;z-index:15;left:0;right:0;bottom:0;display:flex;align-items:center;justify-content:space-between;gap:14px;padding:10px 16px calc(10px + env(safe-area-inset-bottom));background:var(--head);color:var(--headink);box-shadow:0 -2px 12px rgba(0,0,0,.3);transform:translateY(110%);transition:transform .25s}
+.dock.show{transform:none!important}
+}
+</style>
+<section class="sec" id="membership">
+<p class="kick">Traverse City Gym</p>
+<h2>Membership</h2>
+<p class="sub">Open 24/7 365 | Member cap of 250</p>
+<div class="cards"></div>
+<div class="pick"><fieldset aria-label="Pick a membership"></fieldset>
+<div class="go"><a class="btn" data-signup></a></div></div>
+<p class="also">Private bathrooms and showers included. You can also sign up in the Glofox app: <a href="https://apps.apple.com/us/app/glofox/id916224471">iPhone</a> or <a href="https://play.google.com/store/apps/details?id=ie.zappy.fennec.oneapp_glofox">Android</a>.</p>
+</section>
+
+<style>
+.train{font:500 clamp(30px,3.2vw,38px)/1.35 "Fira Sans",sans-serif;text-transform:none;letter-spacing:.3px}
+.swoosh{position:relative;white-space:nowrap}
+.swoosh svg{position:absolute;left:-3%;bottom:-.42em;width:106%;height:.5em;overflow:visible}
+.swoosh path{fill:none;stroke:#d72229;stroke-width:6;stroke-linecap:round;stroke-dasharray:1;stroke-dashoffset:1;transition:stroke-dashoffset .9s ease-out .15s}
+.seen .swoosh path{stroke-dashoffset:0}
+.about p{max-width:640px;margin:34px auto 0;font-size:21px}
+</style>
+<section class="sec about" id="about">
+<h2 class="train">Offering Small Group &amp; <span class="swoosh">One-on-One<svg viewBox="0 0 200 20" preserveAspectRatio="none" aria-hidden="true"><path pathLength="1" d="M3 16C55 3 150-2 197 13"/></svg></span> Personal Training</h2>
+<p>Adam Schaub owns the gym and does the training. The gym is 5,000 square feet and opened in May 2024.</p>
+</section>
+
+<style>
+.grid{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:10px;margin-top:32px}
+.film{position:relative;margin-top:32px;border-radius:4px;overflow:hidden;background:#000;aspect-ratio:16/9}
+.film video{display:block;width:100%;height:100%}
+.film button{position:absolute;inset:0;width:100%;border:0;background:none;display:grid;place-items:center}
+.film button i{width:92px;height:92px;border-radius:50%;background:var(--btn);color:#fff;font-size:34px;display:grid;place-items:center;padding-left:6px;box-shadow:0 4px 18px rgba(0,0,0,.45);transition:transform .18s}
+.film button:hover i{transform:scale(1.08)}
+.film.on button{display:none}
+.film+.grid{margin-top:10px}
+[data-flow=tour] .film{display:none}
+[data-flow=tour] .film+.grid{margin-top:32px}
+@media(max-width:860px){.film button i{width:70px;height:70px;font-size:26px}.film+.grid{margin-top:8px}}
+.tile{position:relative;grid-column:span 2;display:block;padding:0;border:0;background:#222;overflow:hidden;aspect-ratio:4/3;border-radius:3px}
+.tile img{width:100%;height:100%;object-fit:cover;transition:transform .5s}
+.tile:hover img{transform:scale(1.045)}
+.strip-nav{display:none}
+@media(max-width:860px){.grid{grid-template-columns:1fr 1fr;gap:8px}.tile{grid-column:span 1}}
+/* Tour first: the gallery is a swipe strip */
+[data-flow=tour] #gallery{max-width:none;padding-inline:0;background:var(--page)}
+[data-flow=tour] .grid{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;padding:0 clamp(16px,6vw,90px) 10px;scroll-padding-inline:clamp(16px,6vw,90px);scrollbar-width:none}
+[data-flow=tour] .grid::-webkit-scrollbar{display:none}
+[data-flow=tour] .tile{flex:0 0 auto;height:clamp(290px,36vw,480px);aspect-ratio:4/3;scroll-snap-align:start}
+@media(max-width:860px){[data-flow=tour] .tile{max-width:86vw}}
+[data-flow=tour] .strip-nav{display:flex;justify-content:center;gap:10px;margin-top:14px}
+.round{width:52px;height:52px;border-radius:50%;border:2px solid currentColor;background:none;font-size:20px}
+.round:hover{background:var(--btn);border-color:var(--btn);color:#fff}
+</style>
+<section class="sec" id="gallery">
+<h2>Come visit</h2>
+<p class="kick">Private First Class Fitness</p>
+<div class="film"><video poster="img/video-poster.jpg" playsinline preload="none"></video><button aria-label="Play the gym video"><i class="fa-solid fa-play" aria-hidden="true"></i></button></div>
+<div class="grid"></div>
+<div class="strip-nav"><button class="round" data-slide="-1" aria-label="Previous photos"><i class="fa-solid fa-chevron-left" aria-hidden="true"></i></button><button class="round" data-slide="1" aria-label="More photos"><i class="fa-solid fa-chevron-right" aria-hidden="true"></i></button></div>
+</section>
+
+<style>
+#tour{display:none}
+[data-flow=tour] #tour{display:block}
+.ask{max-width:620px;margin:28px auto 0;display:grid;gap:18px;text-align:left}
+.ask fieldset{border:0;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:8px}
+.ask legend,.ask .lab{padding:0;margin-bottom:7px;font-weight:500;display:block}
+.chip{position:relative;flex:1 1 90px;display:grid;place-items:center;min-height:50px;border:2px solid var(--line);border-radius:4px}
+.chip input{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:pointer}
+.chip:has(:checked){background:var(--card);border-color:var(--card);color:#fff}
+.chip:has(:focus-visible){outline:3px solid #2f7de1;outline-offset:3px}
+.ask input[type=text]{width:100%;height:52px;padding:0 14px;border:2px solid var(--line);border-radius:4px;background:var(--field);color:var(--ink);font:inherit}
+.msg{padding:14px 16px;border-radius:14px 14px 4px 14px;background:color-mix(in srgb,var(--ink) 9%,var(--page))}
+.ask .row{display:flex;flex-wrap:wrap;gap:12px}.ask .row .btn{flex:1 1 200px}
+</style>
+<section class="sec" id="tour">
+<h2>Set up a visit</h2>
+<p class="sub">Pick a time and this writes the text to Adam for you.</p>
+<form class="ask">
+<div><label class="lab" for="who">Your name</label><input id="who" type="text" autocomplete="given-name"></div>
+<fieldset><legend>Day</legend><label class="chip"><input type="radio" name="day" value="a weekday" checked>Weekday</label><label class="chip"><input type="radio" name="day" value="a weekend">Weekend</label></fieldset>
+<fieldset><legend>Time</legend><label class="chip"><input type="radio" name="time" value="morning" checked>Morning</label><label class="chip"><input type="radio" name="time" value="afternoon">Afternoon</label><label class="chip"><input type="radio" name="time" value="evening">Evening</label></fieldset>
+<p class="msg" aria-live="polite"></p>
+<div class="row"><a class="btn" id="sms"><i class="fa-solid fa-comment" aria-hidden="true"></i>Text Adam</a><a class="btn line" href="tel:+12318831008"><i class="fa-solid fa-phone" aria-hidden="true"></i>231-883-1008</a></div>
+</form>
+</section>
+
+<style>
+#contact{max-width:none;box-shadow:0 0 6px rgba(0,0,0,.35)}
+.place{max-width:980px;margin:30px auto 0;display:grid;grid-template-columns:1.15fr 1fr;gap:clamp(24px,4vw,52px);align-items:center;text-align:left}
+.place img{width:100%;border-radius:6px}
+.place .kick{line-height:1.25}
+.place .btns{display:grid;gap:10px;margin-top:22px}
+@media(max-width:860px){.place{grid-template-columns:1fr;text-align:center}}
+footer{background:var(--foot);color:#fff}
+footer div{max-width:1160px;margin:0 auto;padding:16px 24px;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:4px 24px;font-size:18px}
+@media(max-width:860px){[data-flow=join] footer{padding-bottom:80px}footer div{justify-content:center;text-align:center}}
+</style>
+<section class="sec" id="contact">
+<h2>Contact us</h2>
+<div class="place">
+<img src="img/front.jpg" alt="The front of the gym, with the round logo on the window and 5928 over the door" loading="lazy">
+<div>
+<p class="kick">Adam Schaub – owner/trainer</p>
+<p class="kick" style="margin-top:14px">5928 East Traverse Highway<br>Traverse City, MI 49684</p>
+<div class="btns"><a class="btn" href="tel:+12318831008"><i class="fa-solid fa-phone" aria-hidden="true"></i>Call 231-883-1008</a><a class="btn line" href="https://maps.app.goo.gl/scwb9cP17GJZS7kG8"><i class="fa-solid fa-location-dot" aria-hidden="true"></i>Directions</a></div>
+</div>
+</div>
+</section>
+</main>
+<footer><div><span>Private First Class Fitness ©2026 | All rights reserved</span><span class="icons" data-icons></span></div></footer>
+<div class="dock"><span></span><a class="btn" data-signup>Sign up</a></div>
+
+<style>
+dialog{width:100vw;height:100vh;height:100dvh;max-width:none;max-height:none;margin:0;padding:0;border:0;background:rgba(0,0,0,.93);color:#fff}
+dialog::backdrop{background:none}
+.view{height:100%;display:grid;place-items:center;padding:64px 12px}
+.view video{width:min(1200px,100%);max-height:calc(100vh - 140px);max-height:calc(100dvh - 140px);background:#000}
+dialog.movie .pv,dialog.movie .nx{display:none}
+.view img{max-width:100%;max-height:calc(100vh - 140px);max-height:calc(100dvh - 140px)}
+dialog .round{position:absolute;color:#fff;background:rgba(0,0,0,.5)}
+.x{top:10px;right:12px}.pv{left:12px;bottom:12px}.nx{right:12px;bottom:12px}
+.n{position:absolute;bottom:26px;left:0;right:0;text-align:center;pointer-events:none}
+</style>
+<dialog aria-label="Photos"><div class="view"></div><p class="n"></p><button class="round pv" aria-label="Previous"><i class="fa-solid fa-chevron-left" aria-hidden="true"></i></button><button class="round nx" aria-label="Next"><i class="fa-solid fa-chevron-right" aria-hidden="true"></i></button><button class="round x" aria-label="Close"><i class="fa-solid fa-xmark" aria-hidden="true"></i></button></dialog>
+
+<script src="hls.light.min.js"></script>
+<script>
+const tour=v=>{const u='img/tour.m3u8';if(!v.canPlayType('application/vnd.apple.mpegurl')&&window.Hls&&Hls.isSupported()){v.removeAttribute('src');const h=new Hls();h.loadSource(u);h.attachMedia(v)}else v.src=u;return v.play()};
+
+{
+const $=(s,r=document)=>r.querySelector(s), $$=(s,r=document)=>[...r.querySelectorAll(s)];
+const root=document.documentElement;
+const SIGNUP='https://app.glofox.com/portal/#/branch/65c50d962888c8177000c049/memberships';
+const plans=[['Day pass','$20','Valid for 1 day'],['One week','$50','Valid for 1 week'],['Monthly','$83','Billed every 1 month'],['Annual','$1,000','Billed every 12 months']];
+const shots=[
+ ['gym1.jpg','Machines and dumbbells along the mirrors'],
+ ['gym2.jpg','The gym floor facing the back wall'],
+ ['gym3.jpg','Plate-loaded machines by the windows'],
+ ['gym4.jpg','Benches and plate-loaded machines'],
+ ['overhead.jpg','The gym floor from above'],
+ ['cardio.jpg','Treadmills and bikes by the front windows']];
+const calm=matchMedia('(prefers-reduced-motion:reduce)');
+
+/* shared pieces */
+$$('[data-icons]').forEach(e=>e.innerHTML='<a href="https://www.facebook.com/p/Private-First-Class-Fitness-61558977654102/" aria-label="Facebook"><i class="fa-brands fa-facebook" aria-hidden="true"></i></a><a href="https://www.instagram.com/privatefirstclassfitness/" aria-label="Instagram"><i class="fa-brands fa-instagram" aria-hidden="true"></i></a><a href="#membership" data-app aria-label="Glofox app"><i class="fa-solid fa-mobile-screen-button" aria-hidden="true"></i></a>');
+$$('[data-signup]').forEach(a=>a.href=SIGNUP);
+$('.cards').innerHTML=plans.map(p=>`<a class="card" href="${SIGNUP}"><img src="img/fist.svg" alt=""><h3>${p[0]}</h3><b>${p[1]}</b><small>${p[2]}</small><span>Sign up</span></a>`).join('');
+$('.pick fieldset').innerHTML=plans.map((p,i)=>`<label><input type="radio" name="plan" value="${i}" ${i==2?'checked':''}><strong>${p[0]}</strong><em>${p[1]}</em><small>${p[2]}</small></label>`).join('');
+$('.grid').innerHTML=shots.map((s,i)=>`<button class="tile" data-i="${i}" aria-label="Open photo: ${s[1]}"><img src="img/${s[0]}" alt="" loading="lazy"></button>`).join('');
+
+/* join first: picked plan */
+const pick=()=>{const p=plans[$('.pick input:checked').value];$('.go .btn').textContent='Sign up: '+p[0]+', '+p[1];$('.dock span').textContent=p[0]+', '+p[1]};
+$('.pick').addEventListener('change',pick);pick();
+
+/* tour first: writes the text message */
+const write=()=>{const f=$('.ask'),n=$('#who').value.trim();const t=`Hi Adam${n?', this is '+n:''}. Could I come see the gym on ${f.elements.day.value} ${f.elements.time.value}?`;$('.msg').textContent=t;$('#sms').href='sms:+12318831008?&body='+encodeURIComponent(t)};
+$('.ask').addEventListener('input',write);$('.ask').addEventListener('submit',e=>{e.preventDefault();$('#sms').click()});write();
+
+/* menu, in-page links, outside links */
+const menu=o=>{$('.top').classList.toggle('open',o);$('.burger').setAttribute('aria-expanded',o);$('.burger i').className='fa-solid '+(o?'fa-xmark':'fa-bars');document.body.style.overflow=o?'hidden':''};
+$('.burger').onclick=()=>menu(!$('.top').classList.contains('open'));
+document.addEventListener('keydown',e=>{if(e.key=='Escape')menu(false)});
+document.addEventListener('click',e=>{const a=e.target.closest('a');if(!a)return;const h=a.getAttribute('href')||'';
+ if(h[0]=='#'){e.preventDefault();menu(false);const t=a.dataset.app!==undefined?$('.also'):h=='#home'?null:$(h);const b={behavior:calm.matches?'auto':'smooth'};t?t.scrollIntoView({...b,block:a.dataset.app!==undefined?'center':'start'}):scrollTo({top:0,...b})}
+ else if(/^https?:/.test(h)){a.target='_blank';a.rel='noopener'}});
+
+/* scrolling: small header, hero turns from black and white to color */
+const onScroll=()=>{const y=scrollY;$('.dock').classList.toggle('show',$('.go').getBoundingClientRect().bottom<60);$('.top').classList.toggle('small',y>60);const k=calm.matches?0:Math.max(0,1-y/260);root.style.setProperty('--gray',k);root.style.setProperty('--shift',calm.matches?'0px':Math.min(y*.12,40)+'px')};
+addEventListener('scroll',onScroll,{passive:true});onScroll();
+const secs=['about','membership','gallery','contact'];
+const spy=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)$$('.links a').forEach(a=>a.classList.toggle('on',a.getAttribute('href')=='#'+e.target.id))}),{rootMargin:'-45% 0px -50%'});secs.forEach(s=>spy.observe($('#'+s)));
+const seen=new IntersectionObserver(es=>es.forEach(e=>e.isIntersecting&&e.target.classList.add('seen')),{threshold:.5});seen.observe($('.about'));
+$$('[data-slide]').forEach(b=>b.onclick=()=>$('.grid').scrollBy({left:b.dataset.slide*$('.grid').clientWidth*.7,behavior:calm.matches?'auto':'smooth'}));
+
+/* photo viewer */
+const box=$('dialog');let at=0;
+const show=i=>{at=(i+shots.length)%shots.length;$('.view').innerHTML=`<img src="img/${shots[at][0]}" alt="${shots[at][1]}">`;$('.n').textContent=`${at+1} of ${shots.length}`};
+const step=d=>{if(!box.classList.contains('movie'))show(at+d)};
+$('.grid').addEventListener('click',e=>{const b=e.target.closest('button');if(b){box.classList.remove('movie');show(+b.dataset.i);box.showModal()}});
+/* video: plays in place, or full screen from the "tour first" opening */
+const film=$('.film video'),loop=$('.hero .wide');
+$('.film button').onclick=()=>{$('.film').classList.add('on');film.controls=true;tour(film);film.focus()};
+$('.hero .play').onclick=()=>{box.classList.add('movie');$('.n').textContent='';$('.view').innerHTML='<video poster="img/video-poster.jpg" controls playsinline></video>';box.showModal();tour($('.view video'))};
+$('.pv').onclick=()=>step(-1);$('.nx').onclick=()=>step(1);$('.x').onclick=()=>box.close();
+box.addEventListener('close',()=>$('.view').innerHTML='');
+box.addEventListener('click',e=>{if(e.target==$('.view'))box.close()});
+box.addEventListener('keydown',e=>{if(e.key=='ArrowLeft')step(-1);if(e.key=='ArrowRight')step(1)});
+let x0=null;box.addEventListener('pointerdown',e=>x0=e.clientX);box.addEventListener('pointerup',e=>{if(x0!==null&&Math.abs(e.clientX-x0)>50)step(e.clientX<x0?1:-1);x0=null});
+
+/* which design: site.html#join-navy, or a message from the preview page */
+const flows={fixed:['membership','about','gallery','tour','contact'],join:['membership','about','gallery','tour','contact'],tour:['gallery','tour','about','membership','contact']};
+const set=(flow,color)=>{if(!flows[flow]||!['red','black','navy'].includes(color))return;const moved=root.dataset.flow!=flow;root.dataset.flow=flow;root.dataset.color=color;flows[flow].forEach(id=>$('main').append($('#'+id)));if(moved){film.pause();flow=='tour'&&!calm.matches?loop.play().catch(()=>{}):loop.pause()}if(moved)scrollTo({top:0,behavior:'instant'})};
+const [f,c]=location.hash.slice(1).split('-');set('fixed','red');set(f,c);
+addEventListener('message',e=>{if(e.data&&e.data.pfc)set(e.data.flow,e.data.color)});
+}
+</script>
+</body>
+</html>

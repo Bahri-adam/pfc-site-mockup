@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Private First Class Fitness website options</title>
+<link rel="icon" href="img/logo.png">
+<meta name="claude:search" content="A preview of redesign options for the Private First Class Fitness gym website in Traverse City. Switch between four designs (current layout, join first, tour first, and a full redesign), three color schemes, and computer or phone view. Website mockup, design comparison.">
+<style>
+/* This bar is only for comparing options. The website itself is site.html. */
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%;margin:0}
+body{display:flex;flex-direction:column;height:100dvh;background:#e3e4e6;color:#1d1f23;font:15px/1.35 system-ui,-apple-system,"Segoe UI",sans-serif;overflow:hidden}
+.bar{flex:none;display:flex;flex-wrap:wrap;align-items:center;gap:8px 22px;padding:9px 14px;background:#fff;border-bottom:1px solid #c9cbd0}
+.bar p{flex:1 1 220px;margin:0;color:#50545c}
+.set{display:flex;gap:3px;padding:3px;border-radius:9px;background:#e9eaed}
+button{height:40px;padding:0 13px;border:0;border-radius:7px;background:none;color:#1d1f23;font:inherit;font-weight:500;cursor:pointer;white-space:nowrap}
+button[aria-pressed=true]{background:#fff;box-shadow:0 1px 3px rgba(0,0,0,.28)}
+button:focus-visible{outline:3px solid #2f7de1;outline-offset:1px}
+.colors button{display:grid;place-items:center;width:44px;padding:0}
+.colors i{width:25px;height:25px;border-radius:50%;border:1px solid #8b8f98}
+.stage{flex:1;position:relative;overflow:hidden}
+iframe{position:absolute;top:0;left:50%;border:0;background:#fff;transform-origin:0 0}
+.phone iframe{border-radius:22px;box-shadow:0 0 0 9px #17181b,0 14px 34px rgba(0,0,0,.35)}
+.phone.full iframe{border-radius:0;box-shadow:none}
+@media(max-width:700px){
+.bar{gap:7px 8px;padding:7px 9px}
+.bar p{order:9;flex-basis:100%;font-size:14px}
+.flows{flex:1 1 100%}.flows button{flex:1 1 auto;padding:0 5px;font-size:14px}
+.sizes{margin-left:auto}
+}
+</style>
+</head>
+<body>
+<div class="bar">
+<div class="set flows" role="group" aria-label="Design">
+<button data-flow="fixed">Current layout</button><button data-flow="join">Join first</button><button data-flow="tour">Tour first</button><button data-flow="new">New design</button>
+</div>
+<div class="set colors" role="group" aria-label="Colors">
+<button data-color="red" aria-label="Red and white, the current colors" title="Red and white (current)"><i style="background:linear-gradient(90deg,#d72229 50%,#fff 50%)"></i></button>
+<button data-color="black" aria-label="Red and black" title="Red and black"><i style="background:linear-gradient(90deg,#d72229 50%,#151515 50%)"></i></button>
+<button data-color="navy" aria-label="Navy, like the building" title="Navy, like the building"><i style="background:linear-gradient(90deg,#1b2538 50%,#fff 50%)"></i></button>
+</div>
+<p id="what" aria-live="polite"></p>
+<div class="set sizes" role="group" aria-label="View">
+<button data-size="computer">Computer</button><button data-size="phone">Phone</button>
+</div>
+</div>
+<div class="stage"><iframe title="Website preview" allow="fullscreen; autoplay"></iframe></div>
+<script>
+{
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const text={fixed:'Your site the way it is now, with every link working and better on phones.',join:'Pick a membership right at the top, then sign up in one tap.',tour:'Opens on your video, then helps people set up a visit.',new:'A full redesign. Scroll and he does the pull-up.'};
+const colors=['red','black','navy'];
+const frame=$('iframe'),stage=$('.stage');
+const s={flow:'fixed',color:'red',size:innerWidth<700?'phone':'computer'};
+/* links like #join-navy open straight to that option */
+const read=()=>{const [f,c]=location.hash.slice(1).split('-');if(text[f])s.flow=f;if(colors.includes(c))s.color=c};
+const fit=()=>{const W=stage.clientWidth,H=stage.clientHeight,ph=s.size=='phone',full=W<470;
+ let w,h,k=1,top=0;
+ if(ph){w=full?W:390;top=full?0:20;h=full?H:Math.min(844,H-40)}else{w=Math.max(1280,W);k=W/w;h=H/k}
+ stage.className='stage'+(ph?' phone':'')+(ph&&full?' full':'');
+ frame.style.cssText=`width:${w}px;height:${h}px;top:${top}px;transform:scale(${k}) translateX(-50%)`};
+let on='';
+const page=()=>s.flow=='new'?'new.html':'site.html';
+const send=()=>{if(on!=page()){on=page();frame.src=on+'#'+s.flow+'-'+s.color;return}frame.contentWindow.postMessage({pfc:1,flow:s.flow,color:s.color},'*')};
+const draw=()=>{for(const k of['flow','color','size'])$$(`[data-${k}]`).forEach(b=>b.setAttribute('aria-pressed',b.dataset[k]==s[k]));$('#what').textContent=text[s.flow];fit();send()};
+$('.bar').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;Object.assign(s,b.dataset);if(!b.dataset.size)history.replaceState(null,'','#'+s.flow+'-'+s.color);draw()});
+read();frame.addEventListener('load',()=>{if(on)send()});
+addEventListener('hashchange',()=>{read();draw()});addEventListener('resize',fit);draw();
+}
+</script>
+</body>
+</html>

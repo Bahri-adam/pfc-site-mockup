@@ -104,8 +104,8 @@ a{color:inherit}img,video{display:block}button{font:inherit;color:inherit;cursor
 .marks{display:grid;grid-template-columns:repeat(25,1fr);gap:clamp(5px,.62vw,10px)}
 .marks i{aspect-ratio:1/.82;background:var(--red);clip-path:polygon(50% 0,100% 46%,100% 100%,50% 54%,0 100%,0 46%);transition:background .3s,transform .25s}
 .marks.wait i{background:var(--pale)}
-.marks .open{background:var(--pale);animation:blink 2.6s ease-in-out infinite}
-@keyframes blink{50%{background:color-mix(in srgb,var(--red) 42%,var(--pale))}}
+.marks .open{background:var(--pale)}.marks .open::after{content:"";display:block;height:100%;background:var(--red);opacity:0;animation:blink 2.6s ease-in-out var(--at,0s) infinite}
+@keyframes blink{50%{opacity:.42}}
 .marks i:hover{transform:translateY(-35%);transition-duration:.05s}
 @media(max-width:820px){.roll{grid-template-columns:1fr}.marks{grid-template-columns:repeat(17,1fr)}}
 </style>
@@ -117,17 +117,15 @@ a{color:inherit}img,video{display:block}button{font:inherit;color:inherit;cursor
 .bar{display:grid;grid-template-columns:1fr 1.2fr 1.42fr 1.66fr;gap:clamp(12px,2.2vw,38px);align-items:end;margin:0 calc(-1*var(--pad));padding:0 var(--pad);--rub:linear-gradient(rgba(255,255,255,.13),rgba(0,0,0,0) 14%,rgba(0,0,0,.5)),url(img/rubber.webp);background:var(--rub);background-size:100% var(--fl),640px var(--fl);background-position:0 100%;background-repeat:no-repeat,repeat-x}
 .disc{display:block;color:#fff;text-decoration:none;text-align:center}
 .pl{position:relative;display:block;margin-bottom:calc(var(--fl)*-.16)}
-.pl::before{content:"";position:absolute;left:6%;right:-2%;bottom:-3.5%;height:9%;border-radius:50%;background:radial-gradient(closest-side,rgba(0,0,0,.85),rgba(0,0,0,.45) 45%,rgba(0,0,0,0))}
-.pl span{display:block;position:relative;filter:drop-shadow(.5vw .35vw .7vw rgba(0,0,0,.34))}
-.pl img{width:100%;height:auto;aspect-ratio:1}
+.pl span::before{content:"";position:absolute;left:6%;right:-2%;bottom:-3.5%;height:9%;border-radius:50%;background:radial-gradient(closest-side,rgba(0,0,0,.85),rgba(0,0,0,.45) 45%,rgba(0,0,0,0))}
+.pl span{display:block;position:relative;border-radius:50%;box-shadow:.4vw .3vw .9vw rgba(0,0,0,.4)}
+.pl img{position:relative;width:100%;height:auto;aspect-ratio:1}
 .tag{display:grid;place-items:center;height:var(--fl);padding-top:calc(var(--fl)*.2);font-weight:500;font-size:clamp(16px,1.35vw,20px);line-height:1.2}
 .disc:hover .tag,.disc:focus-visible .tag{text-decoration:underline;text-underline-offset:5px;text-decoration-thickness:2px}
-/* they roll in like real plates: the turn matches the distance, and they always stop upright */
-.bar.wait .pl span{transform:translateX(-392.7%)}.bar.wait .pl img{transform:rotate(-450deg)}.bar.wait .pl::before{opacity:0}
-.bar.in .pl span{animation:rollx 1.7s cubic-bezier(.22,.7,.3,1) both}.bar.in .pl img{animation:rollr 1.7s cubic-bezier(.22,.7,.3,1) both}.bar.in .pl::before{animation:shade .5s 1.1s both}
-@keyframes rollx{from{transform:translateX(-392.7%)}}@keyframes rollr{from{transform:rotate(-450deg)}}@keyframes shade{from{opacity:0}}
-/* on hover they only rock, so the words stay readable */
-.disc:hover .pl span,.disc:focus-visible .pl span{animation:rockx 1s ease-in-out}.disc:hover .pl img,.disc:focus-visible .pl img{animation:rockr 1s ease-in-out}
+/* they roll in like real plates (see the script), then only rock on hover so the words stay readable */
+.disc.wait .pl{visibility:hidden}.disc.rolling .pl span,.disc.rolling .pl img{will-change:transform}
+@media(hover:hover){.disc.set:hover .pl span{animation:rockx 1s ease-in-out}.disc.set:hover .pl img{animation:rockr 1s ease-in-out}}
+.disc.set:focus-visible .pl span{animation:rockx 1s ease-in-out}.disc.set:focus-visible .pl img{animation:rockr 1s ease-in-out}
 @keyframes rockx{25%{transform:translateX(3.5%)}55%{transform:translateX(-2%)}80%{transform:translateX(.8%)}}
 @keyframes rockr{25%{transform:rotate(4deg)}55%{transform:rotate(-2.3deg)}80%{transform:rotate(.9deg)}}
 .under{margin-top:clamp(24px,3vw,44px);display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:20px 40px;color:var(--soft)}
@@ -136,7 +134,7 @@ a{color:inherit}img,video{display:block}button{font:inherit;color:inherit;cursor
 @media(min-width:821px){.rack h2{margin-bottom:-4.6vw}}
 @media(max-width:820px){.rack{--fl:84px}.rack h2{margin-bottom:26px}.bar{grid-template-columns:1fr 1fr;gap:26px 0;padding:0;background:none}
 .disc{background:var(--rub);background-size:100% var(--fl),640px var(--fl);background-position:0 100%;background-repeat:no-repeat,repeat-x}
-.pl{width:calc(var(--w)*1%);margin-left:auto;margin-right:auto}.pl span{filter:drop-shadow(2px 2px 5px rgba(0,0,0,.34))}}
+.pl{width:calc(var(--w)*1%);margin-left:auto;margin-right:auto}.pl span{box-shadow:2px 2px 7px rgba(0,0,0,.4)}}
 </style>
 <section class="rack wrap" id="membership"><h2>Membership</h2><div class="bar"></div><div class="under"><p>Every one includes 24/7 access, private bathrooms and showers.</p><div class="app" id="app"><img src="img/glofox.png" alt=""><p><b>Glofox app</b>Get it for <a href="https://apps.apple.com/us/app/glofox/id916224471">iPhone</a> or <a href="https://play.google.com/store/apps/details?id=ie.zappy.fennec.oneapp_glofox">Android</a></p></div></div></section>
 
@@ -222,13 +220,20 @@ $$('[data-app]').forEach(a=>a.href=/iPhone|iPad|iPod/.test(ua)?IOS:/Android/.tes
 /* membership plates: bigger commitment, bigger plate */
 const plans=[['Day pass','$20','Valid for 1 day','day',76],['One week','$50','Valid for 1 week','week',84],['Monthly','$83','Billed every 1 month','month',88],['Annual','$1,000','Billed every 12 months','year',96]];
 $('.bar').innerHTML=plans.map(p=>`<a class="disc" style="--w:${p[4]}" href="${JOIN}" aria-label="${p[0]}, ${p[1]}, ${p[2]}. Sign up"><span class="pl"><span><img data-plate="${p[3]}" alt="" width="860" height="860"></span></span><span class="tag">${p[2]}</span></a>`).join('');
-const rackbar=$('.bar');if(!calm.matches){rackbar.classList.add('wait');new IntersectionObserver((e,o)=>{if(e[0].isIntersecting){o.disconnect();rackbar.classList.replace('wait','in');setTimeout(()=>rackbar.classList.remove('in'),1900)}},{threshold:.3}).observe(rackbar)}
+/* each row rolls in together from off screen: same distance for every plate, turning exactly as far as it travels, so nothing overlaps and they all stop upright */
+const discs=$$('.disc');
+const roll=row=>{const go=Math.max(...row.map(d=>d.getBoundingClientRect().right))+40,ms=Math.min(2400,1300+go*.75);
+ Promise.all(row.map(d=>$('img',d).decode().catch(()=>{}))).then(()=>requestAnimationFrame(()=>Promise.all(row.map(d=>{const s=$('.pl span',d),t={duration:ms,easing:'cubic-bezier(.4,.75,.55,1)',fill:'backwards'};
+  d.classList.replace('wait','rolling');$('img',d).animate([{transform:`rotate(${-go/(Math.PI*s.offsetWidth)*360}deg)`},{transform:'rotate(0deg)'}],t);
+  return s.animate([{transform:`translate3d(${-go}px,0,0)`},{transform:'translate3d(0,0,0)'}],t).finished})).then(()=>row.forEach(d=>d.classList.replace('rolling','set')))))};
+if(calm.matches)discs.forEach(d=>d.classList.add('set'));else{discs.forEach(d=>d.classList.add('wait'));
+ const o=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting||!e.target.classList.contains('wait'))return;const y=e.target.offsetTop+e.target.offsetHeight,row=discs.filter(d=>Math.abs(d.offsetTop+d.offsetHeight-y)<4&&d.classList.contains('wait'));row.forEach(d=>o.unobserve(d));roll(row)}),{threshold:.35});discs.forEach(d=>o.observe(d))}
 
 /* 250 stripes */
 const OPEN=8; /* PLACEHOLDER: set this to the real number of open memberships */
 const marks=$('.marks');marks.innerHTML='<i></i>'.repeat(250-OPEN)+'<i class="open"></i>'.repeat(OPEN);
 $('.left').textContent=OPEN;marks.setAttribute('aria-label',`250 stripes, one for each membership spot. ${OPEN} are open.`);
-$$('.open',marks).forEach((m,i)=>m.style.animationDelay=-(i*.83%2.6)+'s');
+$$('.open',marks).forEach((m,i)=>m.style.setProperty('--at',-(i*.83%2.6)+'s'));
 $$('i',marks).forEach((m,i)=>m.style.transitionDelay=i*6+'ms');
 new IntersectionObserver((e,o)=>{if(e[0].isIntersecting){marks.classList.remove('wait');o.disconnect();setTimeout(()=>$$('i',marks).forEach(m=>m.style.transitionDelay=''),1900)}},{threshold:.35}).observe(marks);
 

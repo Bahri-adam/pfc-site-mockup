@@ -272,7 +272,7 @@ document.addEventListener('click',e=>{const a=e.target.closest('a');if(!a)return
 
 /* hero: fit the name to the screen, hang him from it, and he does slow reps while he is on screen */
 const hero=$('.hero'),cv=$('.hero canvas'),cx=cv.getContext('2d'),rail=$('.rail');
-const N=21,FW=1200,FH=1121,HX=205.6,HY=378.4,HD=803.5,HEAD=72; /* frame size, left hand, hand spacing */
+const N=19,FW=1500,FH=1407,HX=257,HY=473,HD=1004.4,HEAD=89; /* frame size, left hand, hand spacing */
 const frames=Array.from({length:N},(_,i)=>{const m=new Image();m.src=`img/rep/${String(i).padStart(2,'0')}.webp`;m.onload=()=>{if(i==cur)paint(true)};return m});
 let cur=0,run=0;
 const paint=force=>{const i=Math.round(Math.max(0,Math.min(1,run))*(N-1));if(i==cur&&!force)return;const m=frames[i];if(!m.complete||!m.naturalWidth)return;cur=i;cx.clearRect(0,0,cv.width,cv.height);cx.drawImage(m,0,0,cv.width,cv.height)};
